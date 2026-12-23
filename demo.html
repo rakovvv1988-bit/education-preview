@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Урок без регистрации · Демо</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#15304a;background:#f1f5f8;font:17px/1.5 system-ui,sans-serif}main,header{width:min(100% - 32px,760px);margin:auto}header{display:flex;align-items:center;justify-content:space-between;padding:18px 0;gap:12px}a,button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;padding:8px 14px;font:inherit;color:#174e68}button{cursor:pointer;background:white;border:1px solid #aebdc2}a:focus-visible,button:focus-visible{outline:3px solid #995400;outline-offset:3px}article{padding:clamp(18px,5vw,44px);background:white;border-radius:24px;border:1px solid #dce4e9}h1{font-size:clamp(26px,5vw,40px);line-height:1.13;margin:10px 0}h2{font-size:22px}small{color:#466276;font-weight:650}.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.primary{background:#195868;color:white}.work{border-left:3px solid #70aaab;padding:0 12px}.work pre{font:600 19px/1.35 ui-monospace,monospace}.muted{color:#495e69}.tip{font-size:15px}button[aria-pressed=true]{background:#e2eef0;border-color:#196777}details{margin:12px 0}summary{cursor:pointer;padding:12px 0}#feedback{min-height:1.5em}footer{margin:18px 0 32px}
+</style></head><body><header><strong>Демо · 3 класс</strong><a href="./" id="exit">Выйти из демо</a></header><main><nav class="actions" aria-label="Демонстрационные разделы"><button type="button" id="cab">Мой кабинет</button><button type="button" id="train">Тренажёр</button></nav><section id="catalog" aria-live="polite"></section><article id="trainer" hidden><small>Пробное занятие · Тренажёр</small><h1>Тренажёр сложения</h1><p class="muted">Это пример, не страница учебника. Выбери ответ или открой разбор. Здесь нет семейных профилей, а результат не сохраняется.</p>
+<h2>Сколько получится: 356 + 310?</h2><div class="actions" id="choices"><button type="button">656</button><button type="button">666</button><button type="button">676</button></div><p role="status" id="feedback"></p>
+<details><summary>Подсказка</summary><p>Начни справа: единицы складывай с единицами, десятки с десятками.</p></details>
+<details><summary>Объяснение и запись в тетради</summary><div class="work"><pre aria-label="356 плюс 310 равно 666">   356
++  310
+──────
+   666</pre><p>Единицы: 6 + 0 = 6. Десятки: 5 + 1 = 6. Сотни: 3 + 3 = 6.</p></div></details><div class="actions"><button id="restart">Начать заново</button></div></article>
+<footer><a href="./#login" class="primary">Войти в семейный аккаунт</a></footer></main><script src="./demo.js"></script></body></html>
