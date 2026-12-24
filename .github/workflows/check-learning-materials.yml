@@ -1,0 +1,27 @@
+name: Verify Kuboschyot teaching materials
+on:
+  pull_request:
+    paths: ['index.html', 'tools/test_sync_materials.py', 'materials/**', 'materials-lock.json', 'tools/materials-policy.json', 'tools/sync_materials.py', '.github/workflows/check-learning-materials.yml']
+  push:
+    branches: [main]
+    paths: ['index.html', 'tools/test_sync_materials.py', 'materials/**', 'materials-lock.json', 'tools/materials-policy.json', 'tools/sync_materials.py', '.github/workflows/check-learning-materials.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: portal
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: rakovvv1988-bit/math-game
+          ref: main
+          path: kuboschyot
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 portal/tools/test_sync_materials.py
+      - run: python3 portal/tools/sync_materials.py --source kuboschyot --check

@@ -87,13 +87,11 @@ export const worldWorkbook2025Part1Page25={
   illustration:e=>dissolve(e,false),workedIllustration:e=>dissolve(e,true)},
  {number:1,sectionId:'cycle',prompt:'Разгадай восемь слов кроссворда: они обозначают состояния и формы воды и явления с её участием.',
   items:['В каждой строке одно слово. Открытые буквы уже стоят на своих местах.'],work:'Пар, лёд, дождь, облако, капля, снежинка, туман, туча.',
-  steps:['Ответ про газ — пар, про замёрзшую воду — лёд. Облако и туман состоят из маленьких капелек и/или ледяных кристалликов, а не из одного только пара.','Сверяй буквы на пересечениях слов по стрелкам у подсказок.'],
-  illustration:e=>crossword(e,false),workedIllustration:e=>crossword(e,true),
-  partial:true,coverage:'partial-reference',coverageNote:'Сверены восемь горизонтальных строк и открытые буквы по двум изображениям.'}
+  steps:['Ответ про газ — пар, про замёрзшую воду — лёд. Облако и туман состоят из маленьких капелек и/или ледяных кристалликов, а не из одного только пара.','Каждое слово вписывай слева направо в отдельную строку. Проверь число клеток и совпадение с открытыми буквами.'],
+  illustration:e=>crossword(e,false),workedIllustration:e=>crossword(e,true)}
  ]),
  lessonLabel:'§ 10. Вода / § 11. '+cycle,
- sections:[{id:'water',title:'§ 10. Вода',technicalNumbers:[4,5]},{id:'cycle',title:'§ 11. '+cycle,technicalNumbers:[1]}],
- partial:true,coverage:'partial-reference',coverageNote:'Сверены восемь горизонтальных слов и открытые буквы в сетке. Физический экземпляр не сверялся.'
+ sections:[{id:'water',title:'§ 10. Вода',technicalNumbers:[4,5]},{id:'cycle',title:'§ 11. '+cycle,technicalNumbers:[1]}]
 };
 export const worldWorkbook2025Part1Page26=phase(26,cycle,11,2,[
  {number:2,prompt:'Заполни таблицу о трёх состояниях воды. Можно заглянуть в учебник.',

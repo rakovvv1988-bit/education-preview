@@ -1,0 +1,101 @@
+{
+  "allowlistSha256": "b6702f9c800364bad653933d3afb36530c6d8dc5470dd840f6756121deede9aa",
+  "unrouted": [
+    "peterson/data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-048-1.json",
+    "peterson/data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-048-2.json",
+    "peterson/data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-049-3-star.json",
+    "peterson/data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-050-1.json",
+    "peterson/data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-051-2.json",
+    "peterson/data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-052-1-2-a.json",
+    "peterson/data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-052-1-4.json",
+    "peterson/data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-052-2-2-a.json",
+    "peterson/data/reference-2025/workbook/part-3/peterson-ref2025-workbook-3-052-3.json",
+    "textbook-peterson-22.mjs"
+  ],
+  "knownBadSha256": {
+    "school-russia/verified-sheet-lookup.mjs": [
+      "64c9b787235f6c025bee5f547b8508458e3caf2c4e20562f826d76a64003c6cd",
+      "78aea71d37a8ccdcd46564a2f7ccd775bd8c559b186cba5d2747589a83529dbc"
+    ],
+    "school-russia/verified/school-russian-textbook-2025-part1-42-45.mjs": [
+      "2d35c62a42d4be5dddc2f68ebca53d32162269a7b47172e2498fe292eae83d7a",
+      "e823f93ee7f8ecb5fb6533396b563da70b3605801c4a4f26883b60f5df246dca"
+    ],
+    "school-russia/verified/school-russian-textbook-2025-part2-15-18.mjs": [
+      "8d811ab1b85b6a6d380e6ea37d43d18336d1f00d8df1df413bd9457ea0533423",
+      "b56e058c387e485ac9692f3702dbf21403b023c3346292e487a8ca065832f042"
+    ],
+    "school-russia/verified/school-russian-textbook-2025-part2-19-22.mjs": [
+      "5d14f5fdc6d442a9333ba0c993cc35038739dcb10eb0fd7558fa53bec9feea02",
+      "f4d8df035f75c11e1c7889f6717c542bef0f871dfb986ab6d2f0d3d0a50404ed"
+    ],
+    "school-russia/verified/school-russian-textbook-2025-part2-31-34.mjs": [
+      "446995367f0a42bf98795886906145c89483bfe1b07b38c1240eb66b81381242",
+      "abac91af66185cfb6d78535a9018a6414729636c3bdb39f1f19cabf77df3d07d"
+    ],
+    "school-russia/verified/school-world-textbook-2025-part1-111.mjs": [
+      "cd74229da142b0c3e8d42d54d8231b2afefaf611aed602f0d10554ced23aec71"
+    ],
+    "school-russia/verified/school-world-textbook-2025-part2-50.mjs": [
+      "1b7c354d9f6012e8b4250b62cbcf9130ab8f36cbaeb8fa11fc48b647b9b33ffc",
+      "f7e5f8ed195a01a4bcad353ee16daeea9c1aecf61f38e104cb9175884c93c6f8"
+    ],
+    "school-russia/verified/school-world-workbook-2025-part1-09-12.mjs": [
+      "919e0dc477851c9da1ace0f7c82a4b8bfef2ffa61b91c660e8ccea363737c677"
+    ],
+    "school-russia/verified/school-world-workbook-2025-part1-13-16.mjs": [
+      "649c2b2c374d941fe1c37b2ff3f2afb8f799ab2146facfd914f40ee95af56413",
+      "baef835caab9ac3ee785460efeffeeb729c0cf04527eb31870d7469645f3029b"
+    ],
+    "school-russia/verified/school-world-workbook-2025-part1-21-24.mjs": [
+      "68bf467030da1003c9095ecaa9be841566c811a226f875a4ecabf8415981857f"
+    ],
+    "school-russia/verified/school-world-workbook-2025-part1-25-28.mjs": [
+      "290e741af16255f053375549179e8199ee697549e7a04c19a33ac2eb8389c3c2",
+      "4242ae3e547a82099cd9c7204c7d0187208e065783bfe76c6c9e5a78a965db7c"
+    ],
+    "school-russia/verified/school-world-workbook-2025-part1-29-32.mjs": [
+      "01d71238565fdb6de3788bcc5d7bbb3ae8e7539bd659ed781aeade61254abd5d"
+    ],
+    "school-russia/verified/school-world-workbook-2025-part1-33-36.mjs": [
+      "0f826e699757f9c3b3fdf0fe6d51d40a65f846fdba6c66016956a7ab3b436d5c",
+      "c36e4473ede16ef0f3dce689136b7d2eb5e1a001290ecb0a292e9f2435ae1766"
+    ],
+    "school-russia/verified/school-world-workbook-2025-part1-37-40.mjs": [
+      "52089e54030115da6f7e74cc6d78e8a5d089be559bf2d9f5bc89dede688750cb",
+      "88f2ad5bd77a6f6343aced27e959391f93c8f6cffe5fc3f2446716dbbb484c6b"
+    ],
+    "school-russia/verified/school-world-workbook-2025-part1-41-44.mjs": [
+      "0c8f97845f5245d1ca04a75d413e6e473ab004d6c7920eab7a6d06665724afc8",
+      "c8e873cae1b26ff664c6ca43e9b4a2888667ca1888e5f1c3b4575bb1fc51be32"
+    ],
+    "school-russia/verified/school-world-workbook-2025-part1-45-48.mjs": [
+      "f0b615d086836b7e124a0966793a5aee52c75afc70bc237e80399ef7a69809f6"
+    ],
+    "school-russia/verified/school-world-workbook-2025-part1-49-52.mjs": [
+      "0ed2c8a9cb8cd2493f3f60aead83d1b4db3bef92ed61f956738b85a0c391c856",
+      "5964acc39a38270f948c8cf0c16c332374188150391d0c6ee8c06bf167e9af71"
+    ],
+    "school-russia/verified/school-world-workbook-2025-part1-53-56.mjs": [
+      "0a6d662aa45cea6a116a8ab0f7bc52acfc2cb6c86ecf5204f42b444ba29daf02",
+      "502ca02d91d5a4acda6a6e7eb9ceef4bb37372181b4e0a7784fcb871346be750"
+    ],
+    "school-russia/verified/school-world-workbook-2025-part1-57-60.mjs": [
+      "6df922a11a1375e9aebf54afd82afd2e5a3019c5a85742847b9433d55f078685"
+    ],
+    "school-russia/verified/school-world-workbook-2025-part1-61-64.mjs": [
+      "0cf72ed4bdedff7ab454cfa706347085aa436f2b438ec2d6e439df7f0c332217",
+      "cf802f166ac32b3ed251d030bd9b18e17acce68d927bf6a75d114c94aebfc11d"
+    ],
+    "school-russia/verified/school-world-workbook-2025-part1-65-68.mjs": [
+      "b74a89e01883392087186e2cd8712d1d053ed9ff2f1c583884c8ef26b33aa192"
+    ],
+    "school-russia/verified/school-world-workbook-2025-part1-69-72.mjs": [
+      "0176e1483fdc436675b28477ff6f122c3d8fc98299743c0b532174729b475514"
+    ],
+    "school-russia/verified/school-world-workbook-2025-part1-73-76.mjs": [
+      "0d9d6368462d9032d029ae5d163ed48c3d77f9ed7e673baa295277f74053ae80",
+      "17aa1178921ae6f3e5205371adceb3d08156c909fb6af58883d7712a5721937d"
+    ]
+  }
+}
