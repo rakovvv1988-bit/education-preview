@@ -21,6 +21,8 @@ class SyncTests(unittest.TestCase):
         self.g('remote','add','origin','https://github.com/rakovvv1988-bit/math-game.git')
         row=dict(volume='world-workbook-1',year=2025,isbn=None,page=1,tasks=[{'number':1}],hasRule=False,readingOnly=False)
         (self.c/self.lookup).write_text(' ['+json.dumps(row,separators=(',',':'))+',async version=>{}],\n')
+        self.edition="/*printedPeterson2024*/['978-5-09-116257-8','978-5-09-116258-5','978-5-09-116259-2']"
+        (self.c/'textbook-peterson.mjs').write_text(self.edition);(self.p/'materials/textbook-peterson.mjs').write_text(self.edition)
         (self.c/self.page).write_text('correct');self.head=self.commit('initial')
         files={}
         for n in self.paths:
@@ -29,11 +31,16 @@ class SyncTests(unittest.TestCase):
         (self.p/'materials-lock.json').write_text(json.dumps(seal))
         (self.p/'tools/materials-policy.json').write_text(json.dumps({'allowlistSha256':sha(('\n'.join(sorted(self.paths))+'\n').encode()),'knownBadSha256':{self.page:[sha(b'known obsolete')]},'unrouted':[]}))
         cat={'Окружающий мир|Рабочая тетрадь|2025|1':{'volume':'world-workbook-1','year':2025,'pages':{'1':[None,0,[1]]}}}
-        (self.p/'index.html').write_text(f"const schoolContentRevision513='{seal['sha256'][:16]}';\nconst schoolIndex513="+json.dumps(cat,ensure_ascii=False,separators=(',',':'))+';\n')
+        (self.p/'index.html').write_text(f"const schoolContentRevision513='{seal['sha256'][:16]}';\nconst schoolIndex513="+json.dumps(cat,ensure_ascii=False,separators=(',',':'))+';\n'+self.edition+'\n')
     def g(self,*args):return run('git',*args,cwd=self.c).stdout.strip()
     def commit(self,msg):
         self.g('add','--all');self.g('commit','-qm',msg);head=self.g('rev-parse','HEAD');self.g('update-ref','refs/remotes/origin/main',head);return head
     def sync(self,mode,ok=True):return run(sys.executable,str(self.p/'tools'/TOOL.name),'--source',str(self.c),mode,ok=ok)
+    def test_edition_drift(self):
+        self.sync('--check')
+        for f in [self.p/'index.html',self.p/'materials/textbook-peterson.mjs']:
+            base=f.read_text();f.write_text(base.replace('978-5-09-116257-8','TEMP').replace('978-5-09-116258-5','978-5-09-116257-8').replace('TEMP','978-5-09-116258-5'))
+            self.assertIn('differs from Kuboschyot',self.sync('--apply',False).stdout);f.write_text(base)
     def test_roundtrip(self):
         self.sync('--check');(self.c/self.page).write_text('better');self.commit('reviewed')
         self.assertNotEqual(self.sync('--check',False).returncode,0)

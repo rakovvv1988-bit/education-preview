@@ -68,6 +68,20 @@ def projection(raw, html, tag):
     marker=re.compile(r"^const schoolContentRevision513='[0-9a-f]{16}';$",re.M)
     need(len(marker.findall(html))==1, 'missing cache marker')
     return marker.sub("const schoolContentRevision513='"+tag[:16]+"';",html)
+def check_peterson_catalog(src, ref, html):
+    # All three route renderers must use the same printed 2024 edition, in part order.
+    def isbns(script):
+        found=re.findall(r"/\*printedPeterson2024\*/\[([^\]]+)\]", script)
+        need(len(found)==1, 'missing Peterson 2024 edition map')
+        ids=re.findall(r"'(978-[0-9-]+)'",found[0])
+        need(len(ids)==len(set(ids))==3, 'expected three distinct Peterson edition ISBNs')
+        for isbn in ids:
+            digits=isbn.replace('-','')
+            need(len(digits)==13 and sum(int(d)*(1 if i%2==0 else 3) for i,d in enumerate(digits))%10==0,'invalid Peterson ISBN')
+        return ids
+    source=isbns(git(src,'show',ref+':textbook-peterson.mjs').decode())
+    need(source==isbns(html)==isbns((OUT/'textbook-peterson.mjs').read_text()),'Peterson 2024 catalogue differs from Kuboschyot')
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', required=True, type=Path, help='local checkout of the official math-game repository; fetch origin/main first')
@@ -94,6 +108,7 @@ def main():
     need(not drift, 'local divergence; do not overwrite: '+', '.join(drift))
     todo=sorted(p for p in names if actual[p]!=fresh[p])
     html_path=PORTAL/'index.html'; html=html_path.read_text()
+    check_peterson_catalog(src,ref,html)
     out_html=projection(raw,html,digest(fresh))
     if args.check:
         need(html==out_html, 'stale embedded school catalogue or revision')

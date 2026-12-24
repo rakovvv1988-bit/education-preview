@@ -1,10 +1,10 @@
 name: Verify Kuboschyot teaching materials
 on:
   pull_request:
-    paths: ['index.html', 'tools/test_sync_materials.py', 'materials/**', 'materials-lock.json', 'tools/materials-policy.json', 'tools/sync_materials.py', '.github/workflows/check-learning-materials.yml']
+    paths: ['index.html', 'parent-beta.js', 'parent-beta.css', 'tools/test_parent_report.cjs', 'tools/test_sync_materials.py', 'materials/**', 'materials-lock.json', 'tools/materials-policy.json', 'tools/sync_materials.py', '.github/workflows/check-learning-materials.yml']
   push:
     branches: [main]
-    paths: ['index.html', 'tools/test_sync_materials.py', 'materials/**', 'materials-lock.json', 'tools/materials-policy.json', 'tools/sync_materials.py', '.github/workflows/check-learning-materials.yml']
+    paths: ['index.html', 'parent-beta.js', 'parent-beta.css', 'tools/test_parent_report.cjs', 'tools/test_sync_materials.py', 'materials/**', 'materials-lock.json', 'tools/materials-policy.json', 'tools/sync_materials.py', '.github/workflows/check-learning-materials.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,5 +23,6 @@ jobs:
           path: kuboschyot
           fetch-depth: 0
           persist-credentials: false
+      - run: node --test portal/tools/test_parent_report.cjs
       - run: python3 portal/tools/test_sync_materials.py
       - run: python3 portal/tools/sync_materials.py --source kuboschyot --check
