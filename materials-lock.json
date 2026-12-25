@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "source": "rakovvv1988-bit/math-game",
-  "commit": "ce0bf2ba792698b69d43d9270950a50f99942da4",
+  "commit": "827244049cd8a609e182a46388f7c6eb101d8f5e",
   "fileCount": 1952,
-  "sha256": "ee2c723fbe5ebd50f1c7d65b35afef136ab018e34c377f3885d4ddbb454422bc",
+  "sha256": "2ccb063273fe7f3afe078ce017ad869b98f252e886c4dcc361f3e71bbf6783e0",
   "files": {
     "peterson/data/reference-2025/lessons/part-3/peterson-ref2025-workbook-3-l07-1.json": "ed0d0a25c6413ca494005578a99930a9b73c5e8fb260c1a37f3da674fd1a68b5",
     "peterson/data/reference-2025/lessons/part-3/peterson-ref2025-workbook-3-l07-2.json": "25ff6c74189b8f6e13902e04572d83fa69a779c24599a43617c313e786c0f7db",
@@ -1195,7 +1195,7 @@
     "school-russia/verified/school-russian-textbook-2025-part1-30-33.mjs": "49af1e69be2de74b54380293d9dc8dc84a0ff590082bc579e4393fdb10f1c9da",
     "school-russia/verified/school-russian-textbook-2025-part1-34-37.mjs": "3e190b8180e934ca4c72ded07002505cdf2d415c0e2dda4221061a42eedb80c9",
     "school-russia/verified/school-russian-textbook-2025-part1-38-41.mjs": "54735f60fa0ad4208f4fb5cd51b09048c1b062c220a2263c9b6aba65f80db488",
-    "school-russia/verified/school-russian-textbook-2025-part1-42-45.mjs": "c65fa47710c97e6bc59de11a2086283d36df1b1a7b3b9718d805c0e40aa9b320",
+    "school-russia/verified/school-russian-textbook-2025-part1-42-45.mjs": "c0d763641543b9a80b7151e89ad7206d65faaef5a90ad0e36c2ecf4fe6913762",
     "school-russia/verified/school-russian-textbook-2025-part1-46-49.mjs": "5f4b7dbeeb9cb231ba32a00603e006beeb6af6814999b138f340f4c5d29401e5",
     "school-russia/verified/school-russian-textbook-2025-part1-50-53.mjs": "b3e8e4e105b11b7b05621c2de3ba3aded7a8f1f81b84e8b6fe1917b9fb8854d4",
     "school-russia/verified/school-russian-textbook-2025-part1-54-57.mjs": "b3bde46928be35b5530233e56ce1ca59e87a598783ec9f23e746342d3a9bf91f",
