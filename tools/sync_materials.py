@@ -109,6 +109,7 @@ def main():
     todo=sorted(p for p in names if actual[p]!=fresh[p])
     html_path=PORTAL/'index.html'; html=html_path.read_text()
     check_peterson_catalog(src,ref,html)
+    need(git(src,'show',ref+':moro-catalog.html')==target('moro-catalog.html').read_bytes(),'Moro catalogue differs from Kuboschyot')
     out_html=projection(raw,html,digest(fresh))
     if args.check:
         need(html==out_html, 'stale embedded school catalogue or revision')
