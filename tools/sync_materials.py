@@ -109,8 +109,8 @@ def main():
     todo=sorted(p for p in names if actual[p]!=fresh[p])
     html_path=PORTAL/'index.html'; html=html_path.read_text()
     check_peterson_catalog(src,ref,html)
-    for name in ('moro-catalog.html','grade3-catalog.html'):
-        need(git(src,'show',ref+':'+name)==target(name).read_bytes(),('Moro catalogue' if name=='moro-catalog.html' else 'Grade 3 catalogue')+' differs from Kuboschyot')
+    for name,label in (('moro-catalog.html','Moro catalogue'),('grade3-catalog.html','Grade 3 catalogue'),('moro-reference-data.json','Moro reference data'),('moro-reference.mjs','Moro reference renderer'),('moro-reference.css','Moro reference style')):
+        need(git(src,'show',ref+':'+name)==target(name).read_bytes(),label+' differs from Kuboschyot')
     out_html=projection(raw,html,digest(fresh))
     if args.check:
         need(html==out_html, 'stale embedded school catalogue or revision')

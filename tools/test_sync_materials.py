@@ -23,7 +23,7 @@ class SyncTests(unittest.TestCase):
         (self.c/self.lookup).write_text(' ['+json.dumps(row,separators=(',',':'))+',async version=>{}],\n')
         self.edition="/*printedPeterson2024*/['978-5-09-116257-8','978-5-09-116258-5','978-5-09-116259-2']"
         (self.c/'textbook-peterson.mjs').write_text(self.edition);(self.p/'materials/textbook-peterson.mjs').write_text(self.edition)
-        for name in ('moro-catalog.html','grade3-catalog.html'):
+        for name in ('moro-catalog.html','grade3-catalog.html','moro-reference-data.json','moro-reference.mjs','moro-reference.css'):
             (self.c/name).write_text('metadata');(self.p/'materials'/name).write_text('metadata')
         (self.c/self.page).write_text('correct');self.head=self.commit('initial')
         files={}
@@ -51,6 +51,11 @@ class SyncTests(unittest.TestCase):
         self.sync('--check');(self.p/'materials/grade3-catalog.html').write_text('drift')
         self.assertIn('Grade 3 catalogue differs',self.sync('--apply',False).stdout)
         self.assertEqual((self.p/'materials/grade3-catalog.html').read_text(),'drift')
+    def test_moro_reference_asset_drift(self):
+        self.sync('--check')
+        for name,label in (('moro-reference-data.json','Moro reference data'),('moro-reference.mjs','Moro reference renderer'),('moro-reference.css','Moro reference style')):
+            f=self.p/'materials'/name;original=f.read_bytes();f.write_text('drift')
+            self.assertIn(label+' differs',self.sync('--apply',False).stdout);self.assertEqual(f.read_text(),'drift');f.write_bytes(original)
     def test_roundtrip(self):
         self.sync('--check');(self.c/self.page).write_text('better');self.commit('reviewed')
         self.assertNotEqual(self.sync('--check',False).returncode,0)
