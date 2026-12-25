@@ -23,7 +23,8 @@ class SyncTests(unittest.TestCase):
         (self.c/self.lookup).write_text(' ['+json.dumps(row,separators=(',',':'))+',async version=>{}],\n')
         self.edition="/*printedPeterson2024*/['978-5-09-116257-8','978-5-09-116258-5','978-5-09-116259-2']"
         (self.c/'textbook-peterson.mjs').write_text(self.edition);(self.p/'materials/textbook-peterson.mjs').write_text(self.edition)
-        (self.c/'moro-catalog.html').write_text('metadata');(self.p/'materials/moro-catalog.html').write_text('metadata')
+        for name in ('moro-catalog.html','grade3-catalog.html'):
+            (self.c/name).write_text('metadata');(self.p/'materials'/name).write_text('metadata')
         (self.c/self.page).write_text('correct');self.head=self.commit('initial')
         files={}
         for n in self.paths:
@@ -46,6 +47,10 @@ class SyncTests(unittest.TestCase):
         self.sync('--check');(self.p/'materials/moro-catalog.html').write_text('drift')
         self.assertIn('Moro catalogue differs',self.sync('--apply',False).stdout)
         self.assertEqual((self.p/'materials/moro-catalog.html').read_text(),'drift')
+    def test_grade3_catalogue_drift(self):
+        self.sync('--check');(self.p/'materials/grade3-catalog.html').write_text('drift')
+        self.assertIn('Grade 3 catalogue differs',self.sync('--apply',False).stdout)
+        self.assertEqual((self.p/'materials/grade3-catalog.html').read_text(),'drift')
     def test_roundtrip(self):
         self.sync('--check');(self.c/self.page).write_text('better');self.commit('reviewed')
         self.assertNotEqual(self.sync('--check',False).returncode,0)
