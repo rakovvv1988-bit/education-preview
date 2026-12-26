@@ -82,6 +82,30 @@ def check_peterson_catalog(src, ref, html):
     source=isbns(git(src,'show',ref+':textbook-peterson.mjs').decode())
     need(source==isbns(html)==isbns((OUT/'textbook-peterson.mjs').read_text()),'Peterson 2024 catalogue differs from Kuboschyot')
 
+def check_moro_coverage(src, ref):
+    """Fail closed: exact edition readiness cannot be inferred from a locator or partial reference."""
+    script=git(src,'show',ref+':moro-coverage.js').decode('utf-8')
+    match=re.search(r'^window\.MORO_COVERAGE = (\{.*\});$',script,re.M)
+    need(match, 'invalid Moro edition coverage registry')
+    m=json.loads(match[1])
+    need(m.get('schema')==1 and m.get('series')=='moro' and m.get('grade')==3, 'invalid Moro coverage schema')
+    i=m.get('workbookIndex',{})
+    need(i=={'start':3,'end':79,'count':77,'exactEditionVerified':False}, 'unverified Moro workbook index cannot become exact edition coverage')
+    editions=m.get('editions',{})
+    need(set(editions)=={'2025','2026'}, 'Moro edition years need explicit review')
+    ids=set()
+    for year,books in editions.items():
+        need(set(books)=={'text','work'}, 'Moro textbook/workbook separation missing')
+        for kind,parts in books.items():
+            need(isinstance(parts,list) and len(parts)==2, 'expected two parts per Moro volume')
+            for v in parts:
+                isbn=v.get('isbn',''); digits=isbn.replace('-','')
+                need(len(digits)==13 and digits.isdigit() and sum(int(d)*(1 if j%2==0 else 3) for j,d in enumerate(digits))%10==0 and isbn not in ids, 'invalid or duplicate exact Moro ISBN')
+                ids.add(isbn)
+                need(type(v.get('bibliographicPages')) is int and v['bibliographicPages']>0 and v.get('source') in {'library','catalogue'}, 'invalid bibliographic extent')
+                need(v.get('readiness')=='catalog-only' and v.get('verifiedPages')==[] and v.get('exactEditionVerified') is False, 'exact Moro readiness requires separately reviewed source, rights and complete solutions')
+    return ids
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', required=True, type=Path, help='local checkout of the official math-game repository; fetch origin/main first')
@@ -109,7 +133,8 @@ def main():
     todo=sorted(p for p in names if actual[p]!=fresh[p])
     html_path=PORTAL/'index.html'; html=html_path.read_text()
     check_peterson_catalog(src,ref,html)
-    for name,label in (('moro-catalog.html','Moro catalogue'),('grade3-catalog.html','Grade 3 catalogue'),('moro-reference-data.json','Moro reference data'),('moro-reference-data-p2.json','Moro part 2 reference data'),('moro-reference.mjs','Moro reference renderer'),('moro-reference.css','Moro reference style')):
+    check_moro_coverage(src,ref)
+    for name,label in (('moro-catalog.html','Moro catalogue'),('grade3-catalog.html','Grade 3 catalogue'),('moro-reference-data.json','Moro reference data'),('moro-reference-data-p2.json','Moro part 2 reference data'),('moro-reference.mjs','Moro reference renderer'),('moro-reference.css','Moro reference style'),('moro-coverage.js','Moro edition coverage')):
         need(git(src,'show',ref+':'+name)==target(name).read_bytes(),label+' differs from Kuboschyot')
     out_html=projection(raw,html,digest(fresh))
     if args.check:
