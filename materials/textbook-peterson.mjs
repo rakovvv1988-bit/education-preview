@@ -1,9 +1,6 @@
 import {page5SolutionArtwork} from './textbook-peterson-5-solution-art.mjs?v=20261228-p5';
 import {part3WorkedArt} from './textbook-peterson-part3-worked-art.mjs?v=20261227-worked-art';
 import {workedPart2Diagram} from './textbook-peterson-part2-worked-diagrams.mjs?v=20261228-worked2';
-// The catalog is outside the embedded leaf. Keep the standalone full-book renderer unchanged.
-const embedParams609=new URLSearchParams(globalThis.location?.search||'');
-const embeddedPart609=embedParams609.get('embed')==='1'&&embedParams609.get('year')==='2022'?Number(embedParams609.get('part')):0,embeddedPage609=Number(embedParams609.get('page'));
 import {notebook,makeNotebook} from './textbook-peterson-82.mjs?v=20261222-p82a';
 import {lessonNumbers} from './textbook-peterson-lessons.mjs?v=20261221-lesson1';
 import {page6,artwork as page6Artwork} from './textbook-peterson-6.mjs?v=20261222-p6';
@@ -16,6 +13,10 @@ export function editionSelection(search){
  const max=editions[year][part-1],wanted=pick(p,'page',/^[1-9][0-9]{0,2}$/,0);
  return {year,part,max,page:wanted<=max?wanted:0};
 }
+// In a browser the neutral page grid is independent from lesson data; hydrate only the requested leaf.
+// A non-browser import keeps the complete module graph for offline checks.
+const selected609=editionSelection(globalThis.location?.search||'');
+const embeddedPart609=globalThis.document?(selected609.year===2022?selected609.part:4):0,embeddedPage609=selected609.page;
 const page4Artwork={"leaves":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22100%22%20viewBox%3D%220%200%20300%20100%22%3E%3Cg%20fill%3D%22%234a8f4c%22%20stroke%3D%22%2328603f%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22M56%2077L23%2067l7-9-15-17%2022%202%205-18%2010%2010%207-24%209%2023%2010-10%204%2019%2024-4-16%2020%207%2010-33%209z%22%2F%3E%3Cpath%20d%3D%22M154%2080c-12-5-7-11-4-15-16%201-13-10-6-13-11-7-9-14-2-15-7-12%200-22%208-11-1-12%209-17%2013-5%207-10%2014-1%208%2010%209%200%209%208-3%2015%2013-1%2014%208%200%2013%207%205%205%2014-9%2013z%22%2F%3E%3Cpath%20d%3D%22M252%2070q-29-5-31-42l12%201%204-5%205%205%206-4%204%206%207-2%202%207%206%201-1%207%206%204q-1%2016-20%2022z%22%2F%3E%3C%2Fg%3E%3Cg%20stroke%3D%22%23d4e5ac%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22M60%2088V29m0%2035L33%2047m27%2017%2026-18m66%2039%205-55m102%2046-29-43%22%2F%3E%3C%2Fg%3E%3Cpath%20fill%3D%22%238a592c%22%20d%3D%22M119%2056q25%204%209%2024-16%208-17-10z%22%2F%3E%3Cpath%20fill%3D%22%236d512e%22%20d%3D%22M112%2058q16-10%2024%206l-24%204z%22%2F%3E%3C%2Fsvg%3E","fruits":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22100%22%20viewBox%3D%220%200%20300%20100%22%3E%3Cg%20font-size%3D%2240%22%20font-family%3D%22sans-serif%22%3E%3Ctext%20x%3D%2210%22%20y%3D%2265%22%3E%F0%9F%8D%8E%3C%2Ftext%3E%3Ctext%20x%3D%2264%22%20y%3D%2265%22%3E%F0%9F%8D%90%3C%2Ftext%3E%3Ctext%20x%3D%22118%22%20y%3D%2265%22%3E%F0%9F%8D%87%3C%2Ftext%3E%3Ctext%20x%3D%22175%22%20y%3D%2265%22%3E%F0%9F%8D%92%3C%2Ftext%3E%3C%2Fg%3E%3Cellipse%20cx%3D%22261%22%20cy%3D%2251%22%20rx%3D%2219%22%20ry%3D%2225%22%20transform%3D%22rotate(32%20261%2051)%22%20fill%3D%22%2364396f%22%2F%3E%3Cpath%20d%3D%22M267%2028q2-9%208-11%22%20stroke%3D%22%234d6637%22%20stroke-width%3D%223%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E"};
 import {page8,artwork as page8Artwork} from './textbook-peterson-8.mjs?v=20261222-p8a';
 const {page7}=embeddedPart609===0||(embeddedPart609===1&&embeddedPage609===7)?await import('./textbook-peterson-7.mjs?v=20261222-p7'):{};
