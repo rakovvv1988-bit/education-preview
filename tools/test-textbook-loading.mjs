@@ -33,5 +33,5 @@ assert.match(html,/\.peterson-page-picker \.portal-button\[aria-current=page\]\{
 assert.match(html,/\.peterson-page-picker \.portal-button:focus-visible\{[^}]*outline:/);
 assert.match(html,/<main id="edition-root"><p class="peterson-loading" role="status">/);
 assert.match(html,/catch\{document\.documentElement\.dataset\.loaded="error"/);
-assert.match(html,/textbook-peterson\.mjs\?v=20261228-worked1-fast/);
+assert.match(html,/textbook-peterson\.mjs\?v=20261228-factors-fast/);
 console.log('Textbook selection, lazy imports and responsive standalone sheet: OK');
