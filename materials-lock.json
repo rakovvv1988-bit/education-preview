@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "source": "rakovvv1988-bit/math-game",
-  "commit": "ff079c5ab457f73d5a2c6bc0b3304d405413def3",
+  "commit": "97ed91f4fe240d18cd448db939015a10d4761a32",
   "fileCount": 1952,
-  "sha256": "d21103c3735d5eefe563406ac80df814ce02a3c6ad7f9ec1e2cfe9f927046f03",
+  "sha256": "93ddb2744cd2e77b57d04af73d2967639d42d17ba53a58b9343891bd74d86cb7",
   "files": {
     "peterson/data/reference-2025/lessons/part-3/peterson-ref2025-workbook-3-l07-1.json": "ed0d0a25c6413ca494005578a99930a9b73c5e8fb260c1a37f3da674fd1a68b5",
     "peterson/data/reference-2025/lessons/part-3/peterson-ref2025-workbook-3-l07-2.json": "25ff6c74189b8f6e13902e04572d83fa69a779c24599a43617c313e786c0f7db",
@@ -464,8 +464,8 @@
     "peterson/data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-029-1.json": "ef05d90079da519f8c092e0484fd7d2d55c34191b1a9a586e088c634f6ad8a17",
     "peterson/data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-029-2.json": "cc521522eda282af7ceec5764db59723362179d9c3e962966b80b84c88335a41",
     "peterson/data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-029-3.json": "dc80e8875429c593f2d88b853a24563c117fd79d3165b23e09f4d627de3802a3",
-    "peterson/data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-029-4.json": "5ab8cf37294db0d49c1451fdf1f6e247286cced31eeb2165fcc16c8f0048257f",
-    "peterson/data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-029-5.json": "b2c508feddf5e5169842dd7d7b5524f30fe4cfe31c8083acfca57e2cda1cd309",
+    "peterson/data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-029-4.json": "ff45a94f4b276a01ba8a24f9916e77f7f8466dd101ef871633f179fdd61e205e",
+    "peterson/data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-029-5.json": "b6fdcd0efbc8a55ac0339a12daf40af31074d7d7f4b7babc84fa60286ecc3910",
     "peterson/data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-029-6-star.json": "f26eff06a0dbad423c7664974251c959a2d0383d6c081b18bfabcffc4dcb9a30",
     "peterson/data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-030-1.json": "f727a1c5e943794979d1222058e69577cba4cb0dc922e07c6f1662ed0cffc12d",
     "peterson/data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-030-2a.json": "34314441df5a94580269302c093b3a642168a09f7ed8f2e1f520a0d2ce0b2eb6",

@@ -23,7 +23,8 @@ class SyncTests(unittest.TestCase):
         (self.c/self.lookup).write_text(' ['+json.dumps(row,separators=(',',':'))+',async version=>{}],\n')
         self.edition="/*printedPeterson2024*/['978-5-09-116257-8','978-5-09-116258-5','978-5-09-116259-2']"
         (self.c/'textbook-peterson.mjs').write_text(self.edition);(self.p/'materials/textbook-peterson.mjs').write_text(self.edition)
-        for name in ('moro-catalog.html','grade3-catalog.html','moro-reference-data.json','moro-reference-data-p2.json','moro-reference.mjs','moro-reference.css','moro-coverage.js'):
+        for name in ('moro-catalog.html','grade3-catalog.html','moro-reference-data.json','moro-reference-data-p2.json','moro-reference.mjs','moro-reference.css','moro-coverage.js','peterson/components/provided-sheet-solutions.mjs'):
+            for base in [self.c,self.p/'materials']:(base/name).parent.mkdir(parents=True,exist_ok=True)
             (self.c/name).write_text('metadata');(self.p/'materials'/name).write_text('metadata')
         # Compact metadata fixture: no exact edition is falsely marked complete.
         meta=json.loads("{\"schema\":1,\"series\":\"moro\",\"grade\":3,\"workbookIndex\":{\"start\":3,\"end\":79,\"count\":77,\"exactEditionVerified\":false},\"editions\":{\"2025\":{\"text\":[{\"isbn\":\"978-5-09-119948-2\",\"bibliographicPages\":112,\"source\":\"catalogue\",\"readiness\":\"catalog-only\",\"verifiedPages\":[],\"exactEditionVerified\":false},{\"isbn\":\"978-5-09-119949-9\",\"bibliographicPages\":112,\"source\":\"library\",\"readiness\":\"catalog-only\",\"verifiedPages\":[],\"exactEditionVerified\":false}],\"work\":[{\"isbn\":\"978-5-09-120046-1\",\"bibliographicPages\":79,\"source\":\"library\",\"readiness\":\"catalog-only\",\"verifiedPages\":[],\"exactEditionVerified\":false},{\"isbn\":\"978-5-09-120047-8\",\"bibliographicPages\":80,\"source\":\"catalogue\",\"readiness\":\"catalog-only\",\"verifiedPages\":[],\"exactEditionVerified\":false}]},\"2026\":{\"text\":[{\"isbn\":\"978-5-09-127757-9\",\"bibliographicPages\":112,\"source\":\"catalogue\",\"readiness\":\"catalog-only\",\"verifiedPages\":[],\"exactEditionVerified\":false},{\"isbn\":\"978-5-09-127758-6\",\"bibliographicPages\":112,\"source\":\"catalogue\",\"readiness\":\"catalog-only\",\"verifiedPages\":[],\"exactEditionVerified\":false}],\"work\":[{\"isbn\":\"978-5-09-128363-1\",\"bibliographicPages\":80,\"source\":\"catalogue\",\"readiness\":\"catalog-only\",\"verifiedPages\":[],\"exactEditionVerified\":false},{\"isbn\":\"978-5-09-128364-8\",\"bibliographicPages\":80,\"source\":\"catalogue\",\"readiness\":\"catalog-only\",\"verifiedPages\":[],\"exactEditionVerified\":false}]}}}")
@@ -60,6 +61,18 @@ class SyncTests(unittest.TestCase):
         for name,label in (('moro-reference-data.json','Moro reference data'),('moro-reference-data-p2.json','Moro part 2 reference data'),('moro-reference.mjs','Moro reference renderer'),('moro-reference.css','Moro reference style'),('moro-coverage.js','Moro edition coverage')):
             f=self.p/'materials'/name;original=f.read_bytes();f.write_text('drift')
             self.assertIn(label+' differs',self.sync('--apply',False).stdout);self.assertEqual(f.read_text(),'drift');f.write_bytes(original)
+    def test_peterson_provided_sheet_drift(self):
+        name='peterson/components/provided-sheet-solutions.mjs'
+        self.sync('--check');f=self.p/'materials'/name
+        original=f.read_bytes();f.write_text('drift')
+        for mode in ('--check','--apply'):
+            self.assertIn('Peterson provided-sheet solutions differs',self.sync(mode,False).stdout)
+            self.assertEqual(f.read_text(),'drift')
+        f.write_bytes(original);self.sync('--check')
+        (self.c/name).write_text('reviewed update');self.commit('source update')
+        self.assertIn('Peterson provided-sheet solutions differs',self.sync('--apply',False).stdout)
+        self.assertEqual(f.read_bytes(),original)
+        f.write_text('reviewed update');self.sync('--check')
     def test_moro_catalog_readiness_gate(self):
         self.sync('--check')
         c=self.c/'moro-coverage.js'; p=self.p/'materials/moro-coverage.js'; original=c.read_text()

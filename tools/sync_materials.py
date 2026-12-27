@@ -142,7 +142,7 @@ def main():
     html_path=PORTAL/'index.html'; html=html_path.read_text()
     check_peterson_catalog(src,ref,html)
     check_moro_coverage(src,ref)
-    for name,label in (('moro-catalog.html','Moro catalogue'),('grade3-catalog.html','Grade 3 catalogue'),('moro-reference-data.json','Moro reference data'),('moro-reference-data-p2.json','Moro part 2 reference data'),('moro-reference.mjs','Moro reference renderer'),('moro-reference.css','Moro reference style'),('moro-coverage.js','Moro edition coverage')):
+    for name,label in (('moro-catalog.html','Moro catalogue'),('grade3-catalog.html','Grade 3 catalogue'),('moro-reference-data.json','Moro reference data'),('moro-reference-data-p2.json','Moro part 2 reference data'),('moro-reference.mjs','Moro reference renderer'),('moro-reference.css','Moro reference style'),('moro-coverage.js','Moro edition coverage'),('peterson/components/provided-sheet-solutions.mjs','Peterson provided-sheet solutions')):
         need(git(src,'show',ref+':'+name)==target(name).read_bytes(),label+' differs from Kuboschyot')
     out_html=projection(raw,html,digest(fresh))
     if args.check:
