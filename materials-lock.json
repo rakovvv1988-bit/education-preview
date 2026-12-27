@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "source": "rakovvv1988-bit/math-game",
-  "commit": "eff15f45cce0ee47980160aa7839f624e8245b3a",
+  "commit": "ff079c5ab457f73d5a2c6bc0b3304d405413def3",
   "fileCount": 1952,
-  "sha256": "6c631deeffdf5f22128ede0565b647b5921a7107c2ea80780307d611f7c939c9",
+  "sha256": "d21103c3735d5eefe563406ac80df814ce02a3c6ad7f9ec1e2cfe9f927046f03",
   "files": {
     "peterson/data/reference-2025/lessons/part-3/peterson-ref2025-workbook-3-l07-1.json": "ed0d0a25c6413ca494005578a99930a9b73c5e8fb260c1a37f3da674fd1a68b5",
     "peterson/data/reference-2025/lessons/part-3/peterson-ref2025-workbook-3-l07-2.json": "25ff6c74189b8f6e13902e04572d83fa69a779c24599a43617c313e786c0f7db",
@@ -1584,7 +1584,7 @@
     "school-russia/verified/school-world-workbook-2025-part1-13-16.mjs": "273c3ef43aa0a6170844934c357526bb9f1fb1cce48ecce5b1823fceb2f45caf",
     "school-russia/verified/school-world-workbook-2025-part1-17-20.mjs": "3cd5910b20d8edda703455787b5ab13f8898dd63d8c0a722b61e9dc3583a9a28",
     "school-russia/verified/school-world-workbook-2025-part1-21-24.mjs": "483fdd173c99ada4e19685ec8ca34ee6c661e1e7c0082516bb4f02ac4a9b6b7d",
-    "school-russia/verified/school-world-workbook-2025-part1-25-28.mjs": "945a296f092ce5f9a03550582d961d03d641cd72ec66870d9804572556b49064",
+    "school-russia/verified/school-world-workbook-2025-part1-25-28.mjs": "ef6929b0a6c81f34757286936f95d4fe5c9ef62e770572d070e67e612ddfd838",
     "school-russia/verified/school-world-workbook-2025-part1-29-32.mjs": "a393ff0580a890980d516890eb2edae3f5d21fa5e19f667a9b7420eab1961a12",
     "school-russia/verified/school-world-workbook-2025-part1-33-36.mjs": "63f7a5dff2088ab9db491aca00372f5493ec4e1fe7ada4dada1635f690d1b7ff",
     "school-russia/verified/school-world-workbook-2025-part1-37-40.mjs": "2b167b54b9dba1b499671cdc465e9227884daa3440d8ea8e6a89e5dc85289c33",
