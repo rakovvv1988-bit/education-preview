@@ -294,7 +294,9 @@ function schoolContent513(data,active,work){
  let groups=Array.isArray(s.sections)&&s.sections.length?s.sections.map(g=>'<h3 class="schoolSection513">'+esc(g.title)+'</h3>'+(g.choice?'<p>Выбери одно задание.</p>':'')+items.filter(t=>g.technicalNumbers?.includes(t.schoolTask.number)).map(task).join('')).join(''):items.map(task).join('');
  let links=[s.continuationOf,s.companionOf,s.continuedOn,...s.tasks.filter(t=>Number.isSafeInteger(t.continuedOn)).map(t=>({page:t.continuedOn,label:'Продолжение задания'}))].filter((x,i,a)=>x&&Number.isInteger(x.page)&&x.page!==page&&material513(b,x.page)&&a.findIndex(y=>y?.page===x.page)===i);
  let solved=items.filter(t=>{let x=t.schoolTask;return x.workedIllustration||x.steps?.length||x.work?.length});
- let solutions=!work&&!diary&&solved.length?'<details class="schoolBlock513 schoolSolutions"><summary>Решения заданий</summary>'+solved.map(t=>'<details class="schoolBlock513"><summary>Задание '+esc(t.num||t.id+1)+'</summary>'+schoolSolution513(t.schoolTask)+'</details>').join('')+'</details>':'';
+ let solution=t=>'<details class="schoolBlock513"><summary>'+(t.num?'Задание '+esc(t.num):'Разбор: '+esc(t.schoolTask.prompt))+'</summary>'+schoolSolution513(t.schoolTask)+'</details>';
+ let solutionGroups=Array.isArray(s.sections)&&s.sections.length?s.sections.map(g=>{let group=solved.filter(t=>g.technicalNumbers?.includes(t.schoolTask.number));return group.length?'<h3 class="schoolSection513">'+esc(g.title)+'</h3>'+group.map(solution).join(''):''}).join('')+solved.filter(t=>!s.sections.some(g=>g.technicalNumbers?.includes(t.schoolTask.number))).map(solution).join(''):solved.map(solution).join('');
+ let solutions=!work&&!diary&&solved.length?'<details class="schoolBlock513 schoolSolutions"><summary>Решения заданий</summary>'+solutionGroups+'</details>':'';
  return intro+groups+solutions+(links.length?'<div class="schoolLink513">'+links.map(x=>'<button onclick="readerPage('+x.page+')">'+esc(x.label||'Связанная страница')+' · '+x.page+' →</button>').join('')+'</div>':'')
 }
 
@@ -626,7 +628,7 @@ function providedSheetSlot58(data){
 /* Canonical Peterson virtual leaf is embedded without its standalone shell. */
 function canonicalWorkbookLeaf58(data){
  if(subject!=='Математика'||kind!=='Рабочая тетрадь'||![2025,2026].includes(year)||![1,2,3].includes(part)||page<1||!['catalog','reference2025'].includes(data.source)||!data.items.some(t=>!t.unavailable))return '';
- const p=new URLSearchParams({part:String(part),page:String(page),year:String(year),embed:'1',theme:skin==='apple'?'adult':'child',v:'20261227-embed3'});
+ const p=new URLSearchParams({part:String(part),page:String(page),year:String(year),embed:'1',theme:skin==='apple'?'adult':'child',v:'20261227-embed4'});
  const u='/math-game/peterson/virtual-workbook.html?'+p;
  return '<div class="canonical-leaf58" id="canonical-leaf58" style="min-width:0"><iframe id="canonical-frame58" src="'+esc(u)+'" title="Виртуальная страница рабочей тетради" data-key="'+esc(pageKey512())+'" style="border:0;width:100%;display:block;height:1px;visibility:hidden;background:transparent" scrolling="no"></iframe></div>';
 }
