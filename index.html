@@ -398,10 +398,17 @@ function verifiedRemainder58(c){
  return {labels:[a+' : '+b],answers:[{quotient:q,remainder:r}],direct:true,remainder:true};
 }
 function paper27Steps(c,yr,pt,n){
- if(yr!==2026||pt!==2||n!==27||c.source_verified!==true||c.edition?.isbn!=='978-5-09-128688-5'||c.id!=='peterson-workbook-2-027-1-'+({'1а':'1a','1б':'1b','2':'2','3а':'3a','3б':'3b','4*':'4-star'})[c.exercise])return null;
+ const ref=yr===2025,ex=ref?String(c.exercise).replace(/^1\./,''):c.exercise;
+ const suffix=({'1а':'1a','1б':'1b','2':'2','3а':'3a','3б':'3b','4*':'4-star'})[ex],expected=({'1а':90050,'1б':3409,'2':4,'3а':[9,7],'3б':[6,95],'4*':50})[ex];
+ if(![2025,2026].includes(yr)||pt!==2||n!==27||!suffix||c.source_verified!==true||c.id!==(ref?'peterson-ref2025':'peterson')+'-workbook-2-027-1-'+suffix)return null;
+ if(ref?(c.reference_year!==2025||c.reference_status!=='independently_verified'||c.edition_verified!==false||JSON.stringify(c.answer)!==JSON.stringify(expected)):c.edition?.isbn!=='978-5-09-128688-5')return null;
  const actions=c.steps.map(x=>String(x.action||'').replace(/\s+/gu,' ').trim());
- const raw=c.exercise==='1а'||c.exercise==='1б'?actions.slice(-1):c.exercise==='3а'||c.exercise==='3б'?actions.slice(-1):actions;
- const items=raw.map(x=>{const m=/^(.*?)(?: (мм|м|кг))?$/u.exec(x);const op=writtenEquation58(m[1]);return op?.explicit?{...op,unit:m[2]||''}:null}).filter(Boolean);
+ if(ref&&ex==='2'){
+  if(actions[0]!=='150 : 40 = 3 (ост. 30)'||actions[1]!=='3 + 1 = 4'||c.visualization?.kind!=='bar_model'||c.visualization.total!==150)return null;
+  return {labels:['150 : 40','3 + 1'],answers:[{quotient:3,remainder:30},4],captions:['Деление с остатком','Количество автобусов'],direct:false,checkOnly:false};
+ }
+ const raw=ex==='1а'||ex==='1б'?actions.slice(-1):ex==='3а'||ex==='3б'?ref?actions.slice(0,1):actions.slice(-1):ref?actions.flatMap(x=>x.split(';')):actions;
+ const items=raw.map(x=>{const m=/^(.*?)(?: (мм|м|кг))?$/u.exec(x.trim());const op=writtenEquation58(m[1]);return op?.explicit?{...op,unit:m[2]||''}:null}).filter(Boolean);
  if(!items.length)return null;
  const captions=items.map((x,j)=>c.visualization?.kind==='division'?'Проверка умножением':x.unit?'Вычисление ('+x.unit+')':'Действие '+(j+1));
  return {labels:items.map(x=>x.label),answers:items.map(x=>x.value),captions,direct:false,checkOnly:c.visualization?.kind==='division'};
@@ -639,16 +646,39 @@ function providedSheetSlot58(data){
 let timer621;
 function fallback621(f){
  if(!f.isConnected)return;
+ if(f.dataset?.bus27==='1'){
+  if(probeBus621(f))return;
+  const paper=f.closest('.paper58'),note=f.parentElement.querySelector('.wait621');
+  paper.classList.remove('canonical-ready58');paper.classList.add('pending621');f.style.visibility='hidden';
+  if(note){note.textContent='Не удалось открыть иллюстрированный лист. ';const retry=document.createElement('button');retry.type='button';retry.textContent='Повторить загрузку';retry.onclick=()=>{note.textContent='Открываем страницу 27…';const u=new URL(f.src);u.searchParams.set('retry',Date.now().toString());f.src=u.href;watch621()};note.append(retry)}
+  return;
+ }
  f.closest('.paper58').classList.remove('pending621','canonical-ready58');
  f.parentElement.remove();
+}
+function probeBus621(f,h){
+ try{
+  if(!f.isConnected||f.dataset.bus27!=='1'||f.dataset.key!==pageKey512())return false;
+  const doc=f.contentDocument,bus=doc?.querySelector('.p27-paper img[src*="p27-bus"]');
+  if(!bus||!bus.complete||!bus.naturalWidth)return false;
+  const height=h||Math.max(doc.body.scrollHeight,doc.documentElement.scrollHeight);
+  if(!Number.isFinite(height)||height<80||height>50000)return false;
+  f.style.height=Math.ceil(height)+'px';f.style.visibility='visible';f.style.display='block';
+  const p=f.closest('.paper58');p.classList.remove('pending621');p.classList.add('canonical-ready58');clearTimeout(timer621);return true;
+ }catch{return false}
 }
 function watch621(){
  clearTimeout(timer621);
  const f=document.getElementById('canonical-frame58');
  if(!f)return;
  f.closest('.paper58').classList.add('pending621');
- timer621=setTimeout(()=>fallback621(f),12000);
  f.onerror=()=>fallback621(f);
+ if(f.dataset?.bus27==='1'){
+  f.onload=()=>probeBus621(f);
+  const started=Date.now();
+  function tick(){if(!f.isConnected||probeBus621(f))return;if(Date.now()-started>=12000){fallback621(f);return}timer621=setTimeout(tick,300)}
+  tick();
+ }else timer621=setTimeout(()=>fallback621(f),12000);
 }
 function warm621(f){
  if(navigator.connection?.saveData)return;
@@ -664,9 +694,9 @@ function warm621(f){
 function canonicalWorkbookLeaf58(data){
  if(subject!=='Математика'||kind!=='Рабочая тетрадь'||![2025,2026].includes(year)||![1,2,3].includes(part)||page<1||!['catalog','reference2025'].includes(data.source)||!data.items.some(t=>!t.unavailable))return '';
  const p=new URLSearchParams({part:String(part),page:String(page),year:String(year),embed:'1',theme:skin==='apple'?'adult':'child',v:'20261227-embed4'});
- if(part===2&&page===27&&year===2026&&data.source==='catalog'){p.set('paperGrid','squared');p.set('paperInk','pen');p.set('v','20261227-embed5')}
+ if(part===2&&page===27&&(year===2026&&data.source==='catalog'||year===2025&&data.source==='reference2025')){p.set('paperGrid','squared');p.set('paperInk','pen');p.set('v','20261227-embed7')}
  const u='/math-game/peterson/virtual-workbook.html?'+p;
- return '<div class="canonical-leaf58" id="canonical-leaf58" style="min-width:0"><div class="wait621" role="status">Открываем страницу '+page+'…</div><iframe id="canonical-frame58" src="'+esc(u)+'" title="Виртуальная страница рабочей тетради" data-key="'+esc(pageKey512())+'" style="border:0;width:100%;display:block;height:1px;visibility:hidden;background:transparent" scrolling="no"></iframe></div>';
+ return '<div class="canonical-leaf58" id="canonical-leaf58" style="min-width:0"><div class="wait621" role="status">Открываем страницу '+page+'…</div><iframe id="canonical-frame58" data-bus27="'+(part===2&&page===27&&(year===2026&&data.source==='catalog'||year===2025&&data.source==='reference2025')?'1':'0')+'" src="'+esc(u)+'" title="Виртуальная страница рабочей тетради" data-key="'+esc(pageKey512())+'" style="border:0;width:100%;display:block;height:1px;visibility:hidden;background:transparent" scrolling="no"></iframe></div>';
 }
 window.addEventListener('message',e=>{
  const frame=document.getElementById('canonical-frame58');
@@ -674,6 +704,7 @@ window.addEventListener('message',e=>{
  const d=e.data,paper=frame.closest('.paper58');
  if(d.type==='kuboschet:workbook-height'){
   if(!Number.isFinite(d.height)||d.height<80||d.height>50000)return;
+  if(frame.dataset.bus27==='1'){probeBus621(frame,d.height);return;}
   if(paper?.classList.contains('pending621')){clearTimeout(timer621);paper.classList.remove('pending621');try{warm621(frame)}catch{}}frame.style.height=Math.ceil(d.height)+'px';frame.style.display='block';frame.style.visibility='visible';paper?.classList.add('canonical-ready58');return;
  }
  if(d.type==='kuboschet:workbook-error'){fallback621(frame);return;}
@@ -692,11 +723,10 @@ function sheetView58(){
  let loading=data.source==='loading',missing=data.source==='missing',errors=data.source==='schoolError'||tasks.some(t=>t.unavailable),nav=page>0&&b?.max;
  let toolbar=nav?'<form class="toolbar58group" onsubmit="event.preventDefault();readerPage(document.getElementById(\'jump58\').value)"><button type="button" aria-label="Предыдущая страница" onclick="readerPage(page-1)" '+(page<=1?'disabled':'')+'>‹</button><input id="jump58" type="number" inputmode="numeric" min="1" max="'+limit+'" value="'+page+'" aria-label="Номер страницы" required><small>из '+limit+'</small><button type="button" aria-label="Следующая страница" onclick="readerPage(page+1)" '+(page>=limit?'disabled':'')+'>›</button><button type="submit" aria-label="Открыть страницу">Перейти</button></form>':'';
  const bus27=subject==='Математика'&&kind==='Рабочая тетрадь'&&part===2&&page===27;
- const nativeBus27=bus27&&year===2026&&data.source==='catalog';
- const switchBus27=bus27&&year===2025&&data.source==='reference2025'?'<button type="button" class="return58" onclick="year=2026;readerPage(27)">Открыть лист с автобусом · 2026</button>':'';
+ const nativeBus27=bus27&&(year===2026&&data.source==='catalog'||year===2025&&data.source==='reference2025');
  let content=data.source==='textbook514'?textbookFrame514():loading?'<div class="catalog512empty" role="status"><p>Загружаем задания из библиотеки…</p></div>':missing?'<div class="catalog512empty"><h3>Материалы пока не подключены</h3><p>Для выбранного издания нет карточек этой страницы.</p>'+(alternateWorkbookYear57(page)?'<button class="primary" onclick="readerEditionPage57('+alternateWorkbookYear57(page)+','+page+')">Открыть в '+alternateWorkbookYear57(page)+'</button>':legacyWorkbookLesson57(page)?'<button class="primary" onclick="readerLegacyLesson57('+page+','+legacyWorkbookLesson57(page)+')">К заданиям урока '+legacyWorkbookLesson57(page)+' (прежний указатель)</button>':'')+'<button class="primary" onclick="go(\'library\')">К страницам</button></div>':data.source==='school'?schoolContent513(data,active,work):data.source==='schoolError'?'':work?'<p class="paper-instruction58">Нажми на задание, чтобы решить его прямо здесь.</p>'+tasks.map(t=>t.imported?importedTask512(t,t.id===active,tasks.length):taskView58(t,t.id===active,tasks.length)).join(''):'<p class="paper-instruction58">Вопросы к учебнику. Читай текст в своей книге и отвечай устно.</p>'+tasks.map(t=>'<div class="read58item"><b>'+esc(t.num||t.id+1)+'.</b><span>'+esc(t.prompt)+'</span></div>').join('');
  return '<section class="reader58"><div class="sheet58head"><div><h1>'+esc(kind)+'</h1><p class="reader58meta">'+esc(subject)+' · '+year+' · Часть '+part+' · '+esc(trackLabel512())+'</p></div><button class="return58" onclick="go(\'library\')">← К страницам</button></div><div class="toolbar58">'+toolbar+'<div class="toolbar58group"><button aria-label="Уменьшить масштаб" onclick="readerZoom=Math.max(80,readerZoom-10);render()" '+(readerZoom<=80?'disabled':'')+'>−</button><span class="zoom58">'+readerZoom+'%</span><button aria-label="Увеличить масштаб" onclick="readerZoom=Math.min(150,readerZoom+10);render()" '+(readerZoom>=150?'disabled':'')+'>+</button>'+(work?'<button class="grid58toggle" aria-pressed="'+readerGrid+'" onclick="readerGrid=!readerGrid;document.querySelectorAll(\'.tools58 textarea\').forEach(x=>x.classList.toggle(\'grid58\',readerGrid));this.setAttribute(\'aria-pressed\',String(readerGrid));this.textContent=\'Клетки \'+(readerGrid?\'✓\':\'○\')">Клетки '+(readerGrid?'✓':'○')+'</button>':'')+'</div></div>'+
- (work&&total&&!loading?'<div class="mobile58progress">'+meter58()+'</div>':'')+switchBus27+'<div class="layout58'+(nativeBus27?' bus27pilot':'')+'"><div class="desk58"><div class="paper58" style="--read-scale:'+readerZoom/100+'"><small class="paper-label58">'+esc(trackLabel512().toUpperCase())+'</small><div class="paper-title58"><h2>'+(page===0?'Задания по номерам':b?.lessonOnly?'Задания':work?'Урок':'Чтение')+'</h2><span>'+(page?unit513()+' '+page:'Номера заданий')+'</span></div>'+canonicalWorkbookLeaf58(data)+content+providedSheetSlot58(data)+
+ (work&&total&&!loading?'<div class="mobile58progress">'+meter58()+'</div>':'')+'<div class="layout58'+(nativeBus27?' bus27pilot':'')+'"><div class="desk58"><div class="paper58" style="--read-scale:'+readerZoom/100+'"><small class="paper-label58">'+esc(trackLabel512().toUpperCase())+'</small><div class="paper-title58"><h2>'+(page===0?'Задания по номерам':b?.lessonOnly?'Задания':work?'Урок':'Чтение')+'</h2><span>'+(page?unit513()+' '+page:'Номера заданий')+'</span></div>'+canonicalWorkbookLeaf58(data)+content+providedSheetSlot58(data)+
  (errors?'<div class="catalog512empty"><p>Не все карточки загрузились. Повтори попытку, чтобы открыть остальные.</p><button class="primary" onclick="retry512()">Повторить загрузку</button></div>':'')+'<div class="paper58footer"><span>'+esc(subject)+'</span><b>'+(page||'')+'</b></div></div>'+
  (nav?'<div class="page58bottom"><button onclick="readerPage(page-1)" '+(page<=1?'disabled':'')+'>← Предыдущая</button><button onclick="readerPage(page+1)" '+(page>=limit?'disabled':'')+'>Следующая →</button></div>':'')+'</div><aside class="side58"><div class="side58card"><h3>'+(work?'Задания на странице':'Режим чтения')+'</h3>'+
  (work&&total&&!loading?meter58()+'<div class="side58tasks">'+tasks.filter(t=>!t.unavailable).map(t=>'<button data-side58="'+t.id+'" aria-current="'+(t.id===active)+'" onclick="toggle58('+t.id+',true,true)"><span>Задание '+esc(t.num||t.id+1)+'</span><span class="side-status58">'+(readerDone[readerKey(t.id)]?'✓':'○')+'</span></button>').join('')+'</div>':work?'<p>'+(loading?'Загрузка…':data.source==='school'?'Страница для чтения':'Нет доступных заданий')+'</p>':b?.diary?'<p>Примеры заполнения. Наблюдения записывай на бумаге.</p>':'<p>Сначала прочитай страницу. Если к заданиям есть разбор, открой его под листом.</p>')+'</div><div class="side58card"><h3>Как работать</h3><p>'+(work?'Открой задание на листе. Запиши ответ или воспользуйся черновиком и разбором.':'Листай доступные материалы и меняй масштаб для удобства чтения.')+'</p></div></aside></div></section>'
