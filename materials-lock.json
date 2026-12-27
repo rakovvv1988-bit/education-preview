@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "source": "rakovvv1988-bit/math-game",
-  "commit": "547d3496f1395f9db45576a8c7bcdb3bd9372715",
+  "commit": "cfbd23295cda583b6a4b190121d5a5c84c186491",
   "fileCount": 1952,
-  "sha256": "29f3ca5a888b77d47e9e3437e2629dddf88ee31a8b9878a8700232866690a25b",
+  "sha256": "b47032abd9f6577f74e0837b19287c72b64d3bd68a4b11c96406764e9a3bbebd",
   "files": {
     "peterson/data/reference-2025/lessons/part-3/peterson-ref2025-workbook-3-l07-1.json": "ed0d0a25c6413ca494005578a99930a9b73c5e8fb260c1a37f3da674fd1a68b5",
     "peterson/data/reference-2025/lessons/part-3/peterson-ref2025-workbook-3-l07-2.json": "25ff6c74189b8f6e13902e04572d83fa69a779c24599a43617c313e786c0f7db",
@@ -472,7 +472,7 @@
     "peterson/data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-030-2b.json": "c0b35fb791aded27824bb5447ac01b5a9d4053b2ea832e967b1a9bccfe804205",
     "peterson/data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-030-2v.json": "2e656b9f23aba0b90a5027312e1e57ae5284743d113e98e99fc9f2ff9fa1487f",
     "peterson/data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-030-3.json": "00b611087b0845c03f07426e946c5bac22a6eddf975ced7ac07dfdaf4cde76b4",
-    "peterson/data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-031-1.json": "55bce12e46d9fcdaf74ad39a83fde3aae47b55d9ad5e10ac2a22ba0198b97d5e",
+    "peterson/data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-031-1.json": "a0858c8a27dcd8dd53d27678cd96e3ef76e30fca62021e1604546fb1511b7a55",
     "peterson/data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-031-2a.json": "703a468d4206dde2314059fcc470494fe04b3514db5be7261f71ac808425b828",
     "peterson/data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-031-2b.json": "9f96321ef703e9817e2e85bd434a3468df3d10ce514b48701715cb24ab2deb79",
     "peterson/data/reference-2025/workbook/part-2/peterson-ref2025-workbook-2-031-3.json": "d070a9815d41a446813a050c762bce0fbbbe501d176f2a4b96ccce77d80961c4",
