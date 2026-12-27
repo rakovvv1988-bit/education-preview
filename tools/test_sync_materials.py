@@ -68,6 +68,26 @@ class SyncTests(unittest.TestCase):
         bad='window.MORO_COVERAGE = '+json.dumps(meta,separators=(',',':'))+';\n'
         c.write_text(bad);p.write_text(bad);self.commit('false exact page')
         self.assertIn('exact Moro readiness requires',self.sync('--check',False).stdout)
+    def test_moro_isbn_placement_gate(self):
+        self.sync('--check')
+        c=self.c/'moro-coverage.js'; p=self.p/'materials/moro-coverage.js'
+        original=c.read_text()
+        # All eight ISBNs remain unique and checksum-valid in each mutation.
+        for left,right in [
+            (('2025','text',0),('2026','text',0)),
+            (('2025','work',0),('2025','work',1)),
+            (('2026','text',1),('2026','work',1)),
+        ]:
+            with self.subTest(left=left,right=right):
+                meta=json.loads(original.split(' = ',1)[1].strip().rstrip(';'))
+                a=meta['editions'][left[0]][left[1]][left[2]]
+                b=meta['editions'][right[0]][right[1]][right[2]]
+                a['isbn'],b['isbn']=b['isbn'],a['isbn']
+                bad='window.MORO_COVERAGE = '+json.dumps(meta,separators=(',',':'))+';\n'
+                c.write_text(bad);p.write_text(bad);self.commit('misplaced ISBN')
+                self.assertIn('Moro edition/type/part ISBN mismatch',self.sync('--check',False).stdout)
+        c.write_text(original);p.write_text(original);self.commit('restore correct editions')
+        self.sync('--check')
     def test_roundtrip(self):
         self.sync('--check');(self.c/self.page).write_text('better');self.commit('reviewed')
         self.assertNotEqual(self.sync('--check',False).returncode,0)

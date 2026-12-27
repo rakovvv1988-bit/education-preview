@@ -93,13 +93,21 @@ def check_moro_coverage(src, ref):
     need(i=={'start':3,'end':79,'count':77,'exactEditionVerified':False}, 'unverified Moro workbook index cannot become exact edition coverage')
     editions=m.get('editions',{})
     need(set(editions)=={'2025','2026'}, 'Moro edition years need explicit review')
+    # Reviewed ISBNs are bound to their exact year, book type and part.
+    expected = {
+        ('2025', 'text'): ('978-5-09-119948-2', '978-5-09-119949-9'),
+        ('2025', 'work'): ('978-5-09-120046-1', '978-5-09-120047-8'),
+        ('2026', 'text'): ('978-5-09-127757-9', '978-5-09-127758-6'),
+        ('2026', 'work'): ('978-5-09-128363-1', '978-5-09-128364-8'),
+    }
     ids=set()
     for year,books in editions.items():
         need(set(books)=={'text','work'}, 'Moro textbook/workbook separation missing')
         for kind,parts in books.items():
             need(isinstance(parts,list) and len(parts)==2, 'expected two parts per Moro volume')
-            for v in parts:
+            for part,v in enumerate(parts):
                 isbn=v.get('isbn',''); digits=isbn.replace('-','')
+                need(isbn==expected[(year,kind)][part], 'Moro edition/type/part ISBN mismatch')
                 need(len(digits)==13 and digits.isdigit() and sum(int(d)*(1 if j%2==0 else 3) for j,d in enumerate(digits))%10==0 and isbn not in ids, 'invalid or duplicate exact Moro ISBN')
                 ids.add(isbn)
                 need(type(v.get('bibliographicPages')) is int and v['bibliographicPages']>0 and v.get('source') in {'library','catalogue'}, 'invalid bibliographic extent')
