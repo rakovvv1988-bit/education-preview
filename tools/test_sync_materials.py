@@ -23,7 +23,7 @@ class SyncTests(unittest.TestCase):
         (self.c/self.lookup).write_text(' ['+json.dumps(row,separators=(',',':'))+',async version=>{}],\n')
         self.edition="/*printedPeterson2024*/['978-5-09-116257-8','978-5-09-116258-5','978-5-09-116259-2']"
         (self.c/'textbook-peterson.mjs').write_text(self.edition);(self.p/'materials/textbook-peterson.mjs').write_text(self.edition)
-        for name in ('moro-catalog.html','grade3-catalog.html','moro-reference-data.json','moro-reference-data-p2.json','moro-reference.mjs','moro-reference.css','moro-coverage.js','peterson/components/provided-sheet-solutions.mjs'):
+        for name in ('moro-catalog.html','grade3-catalog.html','moro-reference-data.json','moro-reference-data-p2.json','moro-reference.mjs','moro-leaf-15.mjs','moro-reference.css','moro-coverage.js','peterson/components/provided-sheet-solutions.mjs'):
             for base in [self.c,self.p/'materials']:(base/name).parent.mkdir(parents=True,exist_ok=True)
             (self.c/name).write_text('metadata');(self.p/'materials'/name).write_text('metadata')
         # Compact metadata fixture: no exact edition is falsely marked complete.
@@ -58,7 +58,7 @@ class SyncTests(unittest.TestCase):
         self.assertEqual((self.p/'materials/grade3-catalog.html').read_text(),'drift')
     def test_moro_reference_asset_drift(self):
         self.sync('--check')
-        for name,label in (('moro-reference-data.json','Moro reference data'),('moro-reference-data-p2.json','Moro part 2 reference data'),('moro-reference.mjs','Moro reference renderer'),('moro-reference.css','Moro reference style'),('moro-coverage.js','Moro edition coverage')):
+        for name,label in (('moro-reference-data.json','Moro reference data'),('moro-reference-data-p2.json','Moro part 2 reference data'),('moro-reference.mjs','Moro reference renderer'),('moro-leaf-15.mjs','Moro illustrated leaf'),('moro-reference.css','Moro reference style'),('moro-coverage.js','Moro edition coverage')):
             f=self.p/'materials'/name;original=f.read_bytes();f.write_text('drift')
             self.assertIn(label+' differs',self.sync('--apply',False).stdout);self.assertEqual(f.read_text(),'drift');f.write_bytes(original)
     def test_peterson_provided_sheet_drift(self):
