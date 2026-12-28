@@ -1,10 +1,10 @@
 name: Verify Kuboschyot teaching materials
 on:
   pull_request:
-    paths: ['index.html', 'parent-beta.js', 'parent-beta.css', 'tools/test_parent_report.cjs', 'tools/test-workbook-regression.mjs', 'tools/test-textbook-loading.mjs', 'tools/test-moro-navigation.mjs', 'tools/test-school-paper-answer.mjs', 'tools/test-school-paper-extra.mjs', 'tests/moro-navigation.test.mjs', 'tools/test_sync_materials.py', 'materials/**', 'materials-lock.json', 'tools/materials-policy.json', 'tools/sync_materials.py', '.github/workflows/check-learning-materials.yml']
+    paths: ['index.html', 'parent-beta.js', 'parent-beta.css', 'tools/test_parent_report.cjs', 'tools/test-workbook-regression.mjs', 'tools/test-textbook-loading.mjs', 'tools/test-moro-navigation.mjs', 'tools/test-school-paper-answer.mjs', 'tools/test-school-paper-extra.mjs', 'tools/test-school-paper-choice.mjs', 'tools/test-school-paper-letters.mjs', 'tests/moro-navigation.test.mjs', 'tools/test_sync_materials.py', 'materials/**', 'materials-lock.json', 'tools/materials-policy.json', 'tools/sync_materials.py', '.github/workflows/check-learning-materials.yml']
   push:
     branches: [main]
-    paths: ['index.html', 'parent-beta.js', 'parent-beta.css', 'tools/test_parent_report.cjs', 'tools/test-workbook-regression.mjs', 'tools/test-textbook-loading.mjs', 'tools/test-moro-navigation.mjs', 'tools/test-school-paper-answer.mjs', 'tools/test-school-paper-extra.mjs', 'tests/moro-navigation.test.mjs', 'tools/test_sync_materials.py', 'materials/**', 'materials-lock.json', 'tools/materials-policy.json', 'tools/sync_materials.py', '.github/workflows/check-learning-materials.yml']
+    paths: ['index.html', 'parent-beta.js', 'parent-beta.css', 'tools/test_parent_report.cjs', 'tools/test-workbook-regression.mjs', 'tools/test-textbook-loading.mjs', 'tools/test-moro-navigation.mjs', 'tools/test-school-paper-answer.mjs', 'tools/test-school-paper-extra.mjs', 'tools/test-school-paper-choice.mjs', 'tools/test-school-paper-letters.mjs', 'tests/moro-navigation.test.mjs', 'tools/test_sync_materials.py', 'materials/**', 'materials-lock.json', 'tools/materials-policy.json', 'tools/sync_materials.py', '.github/workflows/check-learning-materials.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,7 +26,7 @@ jobs:
       - run: node --test portal/tools/test-workbook-regression.mjs
       - run: node portal/tools/test-textbook-loading.mjs
       - run: cd portal && node --test tools/test-moro-navigation.mjs materials/moro-worked-diagrams.test.mjs materials/moro-part1-early-worked.test.mjs materials/test-moro-worked-part1-late.mjs materials/moro-part2-worked-diagrams.test.mjs materials/moro-all-worked-models.test.mjs tests/moro-navigation.test.mjs
-      - run: node --test portal/tools/test-school-paper-answer.mjs portal/tools/test-school-paper-extra.mjs
+      - run: node --test portal/tools/test-school-paper-answer.mjs portal/tools/test-school-paper-extra.mjs portal/tools/test-school-paper-choice.mjs portal/tools/test-school-paper-letters.mjs
       - run: node --test portal/tools/test_parent_report.cjs
       - run: python3 portal/tools/test_sync_materials.py
       - run: python3 portal/tools/sync_materials.py --source kuboschyot --check
