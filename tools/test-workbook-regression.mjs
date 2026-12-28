@@ -51,7 +51,7 @@ test('The illustrated bus page keeps both source years and never falls back to a
  const note={textContent:'',append(el){retry=el}};
  const frame={contentWindow:{},isConnected:true,dataset:{key:'fixture',bus27:'1'},style:{},closest:()=>paper,parentElement:{querySelector:()=>note,remove:()=>{frame.isConnected=false}},contentDocument:{querySelector:q=>q.includes('p27-bus')?bus:null,body:{scrollHeight:925},documentElement:{scrollHeight:925}}};
  const tail=['1a','1b','2','3a','3b','4-star'],nums=['1а','1б','2','3а','3б','4*'];
- let rows,ctx={subject:'Математика',kind:'Рабочая тетрадь',part:2,page:27,year:2025,skin:'apple',screen:'sheet',URLSearchParams,URL,esc:String,pageKey512:()=> 'fixture',
+ let rows,ctx={role:'child',p27scope:()=>null,p27probeReady:()=>{},p27bridge:()=>{},subject:'Математика',kind:'Рабочая тетрадь',part:2,page:27,year:2025,skin:'apple',screen:'sheet',URLSearchParams,URL,esc:String,pageKey512:()=> 'fixture',
   Date:{now:()=>clock},timer621:0,navigator:{connection:{saveData:true}},setTimeout:fn=>{timer=fn;return 1},clearTimeout:()=>{timer=null},location:{origin:'https://test.invalid'},document:{getElementById:()=>frame,createElement:()=>({})},window:{addEventListener:(type,fn)=>{if(type==='message')listener=fn}},
   rows512:()=>rows,pageData58:()=>({items:rows.map(r=>({num:r[1]}))}),toggle58:(...args)=>opened.push(args)};
  vm.runInNewContext(html.slice(start,end),ctx);
@@ -59,7 +59,7 @@ test('The illustrated bus page keeps both source years and never falls back to a
  for(const [year,source] of [[2025,'reference2025'],[2026,'catalog']]){
   Object.assign(ctx,{year});const leaf=ctx.canonicalWorkbookLeaf58({source,items:[{}]});
   assert.match(leaf,/data-bus27="1"/);const u=new URL(leaf.match(/<iframe[^>]+src="([^"]+)"/)[1],ctx.location.origin);
-  for(const [k,v] of Object.entries({part:2,page:27,year,embed:1,paperGrid:'squared',paperInk:'pen'}))assert.equal(u.searchParams.get(k),String(v));
+  for(const [k,v] of Object.entries({part:2,page:27,year,embed:1,paperGrid:'squared',paperInk:'pen'}))assert.equal(u.searchParams.get(k),String(v));assert.equal(u.searchParams.has('pilot'),false);
   rows=tail.map((suffix,i)=>[(year===2025?'peterson-ref2025':'peterson')+'-workbook-2-027-1-'+suffix,(year===2025?'1.':'')+nums[i]]);
   frame.src=u.href;frame.isConnected=true;classes.clear();bus=null;retry=null;opened=[];
   ctx.watch621();assert.ok(classes.has('pending621'));
@@ -73,6 +73,7 @@ test('The illustrated bus page keeps both source years and never falls back to a
    send(data);assert.deepEqual(opened[i],[i,true,true]);
   }
  }
+ Object.assign(ctx,{page:27,year:2025,p27scope:()=>({family:'F',child:'C'})});const piloted=ctx.canonicalWorkbookLeaf58({source:'reference2025',items:[{}]});assert.match(piloted,/pilot=p27/);
  Object.assign(ctx,{page:28,year:2025});assert.match(ctx.canonicalWorkbookLeaf58({source:'reference2025',items:[{}]}),/data-bus27="0"/);
  frame.dataset.bus27='0';ctx.fallback621(frame);assert.equal(frame.isConnected,false);
 });
